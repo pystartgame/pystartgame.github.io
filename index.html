@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="description" content="PyStart — обучение Python с нуля через интерактивные уроки и мини-игры. Изучай Python, выполняй задания и прокачивай уровень.">
+<meta name="keywords" content="PyStart, обучение Python, Python с нуля, уроки Python, изучить Python, программирование для начинающих">
+<meta name="robots" content="index, follow">
+<meta name="author" content="PyStart">
+<meta name="theme-color" content="#080b16">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PyStart — обучение Python через игры">
+<meta property="og:description" content="Изучай Python с нуля через уроки, задания и мини-игры.">
+<meta property="og:site_name" content="PyStart">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PyStart — обучение Python через игры">
+<meta name="twitter:description" content="Интерактивное обучение Python с нуля. Уроки, практика и мини-игры.">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PyStart — обучение Python через игры</title>
+<style>
+:root{--bg:#080b16;--card:#11172a;--card2:#1a2340;--text:#f7fbff;--muted:#9eabc5;--accent:#5eead4;--accent2:#22d3ee;--line:#293653;--danger:#fb7185;--gold:#facc15}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#09101e,#0f172a);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{max-width:720px;margin:auto;padding:18px 16px 90px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--accent)}
+.badge{font-size:12px;color:#06240f;background:var(--accent);padding:7px 10px;border-radius:999px;font-weight:800}
+.hero{background:linear-gradient(135deg,#17213a,#102c25);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px;box-shadow:0 15px 45px #0004}
+h1{font-size:30px;line-height:1.08;margin:0 0 10px}h2{margin:0 0 8px;font-size:22px}p{color:var(--muted);line-height:1.55}
+.btn{border:0;border-radius:14px;background:var(--accent);color:#06240f;font-weight:900;padding:13px 16px;font-size:15px;cursor:pointer}.btn:active{transform:scale(.98)}
+.progress{height:9px;background:#26324d;border-radius:99px;overflow:hidden;margin:15px 0 6px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#86efac);transition:.3s}
+.small{font-size:13px;color:var(--muted)}.grid{display:grid;gap:12px}.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer}.lesson:hover{background:var(--card2)}
+.num{width:42px;height:42px;border-radius:13px;background:#20304b;display:grid;place-items:center;font-weight:900;color:var(--accent);flex:none}.done .num{background:var(--accent);color:#06240f}
+.lesson h3{margin:0 0 4px;font-size:16px}.lesson p{margin:0;font-size:13px}
+.section{margin:22px 0 12px;font-size:14px;color:#b9c5dc;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.hidden{display:none}.code{background:#070b14;border:1px solid #26324d;border-radius:14px;padding:15px;overflow:auto;color:#d9fbe5;font:14px/1.6 ui-monospace,SFMono-Regular,monospace;white-space:pre}
+.example{margin-top:14px;background:#101a2d;border-radius:14px;padding:14px}.input{width:100%;min-height:100px;background:#070b14;color:#fff;border:1px solid #31405e;border-radius:14px;padding:12px;font:14px monospace;resize:vertical}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.option{width:100%;text-align:left;background:#111a2d;color:var(--text);border:1px solid #2d3a57;padding:12px;border-radius:12px;margin:7px 0;cursor:pointer}.option.correct{border-color:var(--accent);background:#12321f}.option.wrong{border-color:var(--danger);background:#351622}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b1020eF;border-top:1px solid var(--line);backdrop-filter:blur(12px);padding:10px;display:flex;justify-content:center;z-index:10}.nav button{background:none;color:var(--muted);border:0;font-weight:800;padding:8px 20px}
+.back{background:none;color:var(--muted);border:0;padding:4px 0 15px;font-size:15px;cursor:pointer}
+.no-copy{-webkit-user-select:none;user-select:none}
+
+.game-card{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 10%,#183c4a 0,#11172a 42%,#0c1221 100%);border:1px solid #2b405d;border-radius:24px;padding:18px;box-shadow:0 18px 60px #0007}
+.game-card:after{content:"";position:absolute;inset:auto -20% -55% -20%;height:170px;background:radial-gradient(ellipse,#22d3ee22,transparent 65%);pointer-events:none}
+.world{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.tile{aspect-ratio:1;background:#17223a;border:1px solid #2b3a5a;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.tile.path{background:#173b40}.tile.wall{background:#111827}.tile.player{box-shadow:0 0 0 2px var(--accent),0 0 25px #5eead466}
+.quest{background:#0b1222;border:1px solid #273653;border-radius:16px;padding:13px;margin-top:12px}
+.coin{color:var(--gold);font-weight:900}.level-pill{background:#17233b;border:1px solid #31415f;border-radius:999px;padding:7px 10px;font-size:12px}
+</style>
+</head>
+<body>
+<noscript><div style="padding:20px;font-family:sans-serif">
+<h1>PyStart — обучение Python через игры</h1>
+<p>Интерактивное обучение Python с нуля: уроки, задания, практика и мини-игры.</p>
+</div></noscript>
+<div class="app">
+  <div class="top"><div class="logo">🐍 Py<span>Start</span></div><div class="badge">1.0 • GAME LAB</div></div>
+
+  <section id="home">
+    <div class="hero">
+      <h1>Научи себя Python.</h1>
+      <p>Короткие уроки, практика и задания прямо на телефоне. Идём от первого <code>print()</code> до настоящих проектов.</p>
+      <div class="progress"><div id="bar" class="bar"></div></div>
+      <div class="small" id="progressText">0 из 12 уроков</div><br>
+      <button class="btn" onclick="openLesson(nextLesson())">▶ Продолжить обучение</button>
+    </div>
+
+    <div class="lesson" style="margin-bottom:14px;cursor:default">
+      <div class="num">⭐</div>
+      <div style="width:100%">
+        <h3>Твой профиль</h3>
+        <p id="profileStats">Уровень 1 • 0 XP</p>
+        <div class="progress"><div id="xpBar" class="bar"></div></div>
+        <div class="small">100 XP = следующий уровень • 🎮 ${gameProgress.length} миссий</div>
+      </div>
+    </div>
+
+    <div class="section">🎮 Курс Python • учись через игру</div>
+    <div id="lessons" class="grid"></div>
+  </section>
+
+  
+<section id="gameView" class="hidden">
+  <button class="back" onclick="showHome()">← Главное меню</button>
+  <div class="hero no-copy" id="gamePanel">
+    <div class="small">🎮 PYTHON GAME LAB</div>
+    <h1 id="gameTitle">Мини-игра</h1>
+    <p id="gameStory"></p>
+    <div id="gameScreen" class="game-card"></div>
+    <div class="example">
+      <b>⌨️ Напиши код</b>
+      <p id="gameHint"></p>
+      <textarea class="input" id="gameCode" placeholder="Напиши свою команду..." onpaste="handleGamePaste(event)" ondrop="handleGameDrop(event)" oncontextmenu="return false"></textarea>
+      <br><br>
+      <button class="btn" onclick="runGame()">▶ Запустить игру</button>
+      <div id="gameResult" class="small" style="margin-top:10px"></div><div id="gamePasteWarning" class="small bad" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+<section id="lessonView" class="hidden">
+    <button class="back" onclick="showHome()">← Все уроки</button>
+    <div id="lessonContent"></div>
+  </section>
+</div>
+
+<div class="nav"><button onclick="showHome()">🏠 Главная</button><button onclick="resetProgress()">↻ Сбросить прогресс</button></div>
+
+<script>
+const lessons=[
+{t:"Что такое Python?",d:"Знакомство с языком и первый запуск.",text:"Python — язык программирования с понятным синтаксисом. В этом курсе мы будем изучать его постепенно: от простых команд к функциям, структурам данных и проектам.",code:`print("Привет, Python!")`,task:"Измени код так, чтобы он вывел твоё имя.",quiz:"Что выведет print('Привет')?",opts:["Привет","print","Ошибка"],ans:0},
+{t:"Переменные",d:"Храним данные и работаем с ними.",text:"Переменная — имя, которому мы присваиваем значение. Python сам определяет тип значения.",code:`name = "Алекс"
+age = 15
+print(name)
+print(age)`,task:"Создай переменную city со своим городом и выведи её.",quiz:"Как создать переменную?",opts:["name = 'Alex'","var name","let name"],ans:0},
+{t:"Типы данных",d:"str, int, float и bool.",text:"Часто встречаются строки (str), целые числа (int), дробные числа (float) и логические значения (bool).",code:`name = "Python"   # str
+age = 15          # int
+price = 2.5       # float
+ready = True      # bool`,task:"Создай переменные разных типов.",quiz:"Какой тип у 10?",opts:["str","int","list"],ans:1},
+{t:"Условия if / else",d:"Заставляем программу принимать решения.",text:"Условие проверяет выражение. Если оно истинно, выполняется блок после if, иначе — блок else.",code:`age = 18
+
+if age >= 18:
+    print("Доступ разрешён")
+else:
+    print("Доступ закрыт")`,task:"Сделай проверку: если число больше 10 — вывести 'Да'.",quiz:"Что делает print()?",opts:["Выводит данные","Удаляет данные","Создаёт файл"],ans:0},
+{t:"Цикл for",d:"Повторяем действия несколько раз.",text:"for удобно использовать, когда нужно пройти по последовательности или повторить действие заданное количество раз.",code:`for i in range(5):
+    print(i)`,task:"Выведи числа от 1 до 5 с помощью for.",quiz:"Как начать условие?",opts:["if","when","check"],ans:0},
+{t:"Цикл while",d:"Повторяем, пока условие истинно.",text:"while выполняет блок снова и снова, пока условие остаётся True.",code:`x = 1
+while x <= 3:
+    print(x)
+    x += 1`,task:"Напиши цикл, который выведет 1, 2, 3.",quiz:"Какой символ ставят после if?",opts:[":",";","."],ans:0},
+{t:"Списки",d:"Храним несколько значений.",text:"Список создаётся квадратными скобками. Элементы имеют индексы, начиная с 0.",code:`fruits = ["яблоко", "банан", "киви"]
+
+print(fruits[0])
+fruits.append("груша")`,task:"Создай список из трёх любимых игр.",quiz:"Что делает #?",opts:["Начинает комментарий","Создаёт число","Закрывает цикл"],ans:0},
+{t:"Словари",d:"Данные в формате ключ → значение.",text:"Словарь удобно использовать, когда каждому значению соответствует понятный ключ.",code:`player = {
+    "name": "Alex",
+    "level": 10
+}
+
+print(player["name"])`,task:"Создай словарь с именем и возрастом.",quiz:"Как получить значение по ключу?",opts:["dict.key","dict[key]","dict->key"],ans:1},
+{t:"Функции",d:"Создаём собственные команды.",text:"Функция объединяет повторяемую логику. Она объявляется через def и может принимать аргументы.",code:`def hello(name):
+    return "Привет, " + name
+
+print(hello("Мир"))`,task:"Создай функцию square(x), возвращающую квадрат числа.",quiz:"Как получить ввод?",opts:["input()","get()","readline()"],ans:0},
+{t:"Ошибки и try/except",d:"Учимся обрабатывать ошибки.",text:"try/except позволяет программе корректно реагировать на ожидаемые ошибки.",code:`try:
+    number = int(input("Число: "))
+    print(number)
+except ValueError:
+    print("Нужно ввести число")`,task:"Сделай безопасное преобразование строки в число.",quiz:"Какой тип хранит текст?",opts:["str","int","bool"],ans:0},
+{t:"Модули",d:"Используем готовые возможности Python.",text:"Модули позволяют подключать код из стандартной библиотеки и сторонних пакетов.",code:`import random
+
+number = random.randint(1, 10)
+print(number)`,task:"Подключи random и получи случайное число.",quiz:"Что означает True?",opts:["Истина","Текст","Пустое значение"],ans:0},
+{t:"Первый проект",d:"Собираем знания в одну программу.",text:"Финальный мини-проект курса — игра 'Угадай число'. Здесь пригодятся переменные, условия, циклы, ввод и модуль random.",code:`import random
+
+secret = random.randint(1, 10)
+
+while True:
+    guess = int(input("Твоё число: "))
+
+    if guess == secret:
+        print("Победа!")
+        break
+    elif guess < secret:
+        print("Больше")
+    else:
+        print("Меньше")`,task:"Попробуй улучшить игру: добавь количество попыток.",quiz:"Какой оператор сложения?",opts:["+","*","/"],ans:0}
+];
+
+let progress=JSON.parse(localStorage.getItem("pystart_progress")||"[]");
+let xp=Number(localStorage.getItem("pystart_xp")||0);
+function save(){localStorage.setItem("pystart_progress",JSON.stringify(progress));localStorage.setItem("pystart_xp",String(xp))}
+function updateProfile(){
+ const level=Math.floor(xp/100)+1, inside=xp%100;
+ const p=document.getElementById("profileStats"), b=document.getElementById("xpBar");
+ if(p)p.textContent=`Уровень ${level} • ${xp} XP`;
+ if(b)b.style.width=inside+"%"; const s=document.querySelector("#profileStats + .progress + .small"); if(s)s.textContent=`100 XP = следующий уровень • 🎮 ${gameProgress.length} миссий`;
+}
+function render(){
+ updateProfile();
+ const el=document.getElementById("lessons");
+ el.innerHTML=lessons.map((l,i)=>`<div class="lesson ${progress.includes(i)?'done':''}" onclick="openLesson(${i})"><div class="num">${progress.includes(i)?'✓':i+1}</div><div><h3>${l.t}</h3><p>${l.d}</p></div></div>
+ <button class="option" style="margin-top:-5px" onclick="event.stopPropagation();openGame(${i})">🎮 ${gameProgress.includes(i)?"Миссия пройдена ✓":"Игровая миссия урока"}</button>`).join("");
+ document.getElementById("bar").style.width=(progress.length/lessons.length*100)+"%";
+ document.getElementById("progressText").textContent=`${progress.length} из ${lessons.length} уроков`;
+}
+function nextLesson(){return lessons.findIndex((_,i)=>!progress.includes(i))<0?0:lessons.findIndex((_,i)=>!progress.includes(i))}
+function openLesson(i){
+ pastedIntoTask=false;
+ const l=lessons[i];
+ document.getElementById("home").classList.add("hidden");document.getElementById("lessonView").classList.remove("hidden");
+ document.getElementById("lessonContent").innerHTML=`
+ <div class="hero no-copy"><div class="small">УРОК ${i+1} / ${lessons.length}</div><h1>${l.t}</h1><p>${l.text}</p>
+ <div class="code">${escapeHtml(l.code)}</div>
+ <div class="example"><b>🎯 Практика</b><p>${l.task}</p><textarea class="input" id="answer" placeholder="Напиши свой код здесь..." onpaste="handlePaste(event)" ondrop="handleDrop(event)" oncontextmenu="return false"></textarea><br><br><button class="btn" onclick="checkTask(${i})">✓ Проверить задание</button><div id="taskResult" class="small" style="margin-top:10px"></div><div id="pasteWarning" class="small bad" style="margin-top:8px"></div></div></div>
+ <div class="quiz"><b>🧠 Быстрый тест</b><p>${l.quiz}</p>${l.opts.map((o,j)=>`<button class="option" onclick="answer(this,${j},${l.ans})">${o}</button>`).join("")}</div>`;
+ window.scrollTo(0,0);
+}
+function answer(btn,j,ans){btn.classList.add(j===ans?"correct":"wrong"); if(j===ans) btn.textContent+=" ✓"; else btn.textContent+=" ✕"}
+
+const games=[
+ {title:"🐍 Побег из лабиринта",story:"Твой персонаж стоит у входа. Напиши команду, чтобы пройти вправо и добраться до выхода.",hint:"Попробуй написать: move('right')",start:"🧍 → 🧱 → 🚪",need:"move('right')",success:"🏆 Ты выбрался из лабиринта!"},
+ {title:"🤖 Робот приветствует тебя",story:"Робот не знает твоё имя. Создай переменную name и выведи приветствие.",hint:"Нужно использовать name = ... и print(...).",start:"🤖: Кто ты?",need:"name = ",success:"🤖: Привет! Рад познакомиться!"},
+ {title:"🚦 Светофор",story:"Светофор ждёт решение программы. Если возраст 18 или больше — открой зелёный свет.",hint:"Используй if и проверку возраста.",start:"🔴  Светофор ждёт...",need:"if",success:"🟢 Зелёный! Путь открыт!"},
+ {title:"🏃 Забег",story:"Твоему герою нужно сделать пять шагов. Используй цикл.",hint:"Попробуй for и range(5).",start:"🏃 _ _ _ _ _ 🏁",need:"for",success:"🏁 Финиш! Пять шагов выполнено!"},
+ {title:"🎯 Угадай число",story:"Компьютер загадал число. Подготовь цикл, чтобы игрок мог пробовать снова.",hint:"Используй while.",start:"🎯  ?  ?  ?  🔐",need:"while",success:"🔓 Система взломана! Цикл работает!"},
+ {title:"🗺️ Сундук",story:"У тебя есть список предметов. Найди первый предмет.",hint:"Создай список с [ ] и обратись к элементу по индексу.",start:"🧙  🗺️  →  🧰",need:"[",success:"💎 Ты нашёл сокровище!"},
+ {title:"🎒 Инвентарь",story:"Сохрани имя героя и уровень в словаре.",hint:"Используй { } и ключи name / level.",start:"🧙‍♂️  🎒  ???",need:"{",success:"🎒 Инвентарь открыт!"},
+ {title:"⚔️ Магическая атака",story:"Создай функцию attack(), которая выполняет атаку героя.",hint:"Начни с def attack():",start:"🧙‍♂️  ⚔️  👹",need:"def",success:"💥 Атака сработала! Монстр отступил!"},
+ {title:"🛡️ Защита от ошибки",story:"Программа получает число от игрока. Защити её от неправильного ввода.",hint:"Используй try и except.",start:"⚠️ Ошибка ввода?",need:"try",success:"🛡️ Ошибка поймана! Программа не сломалась!"},
+ {title:"🎲 Кубик",story:"Сделай случайное число от 1 до 6.",hint:"Подключи random.",start:"🎲  ?",need:"import random",success:"🎲 Выпало случайное число!"},
+ {title:"🚀 Ракета",story:"Запусти подготовку ракеты: несколько действий должны повториться.",hint:"Используй цикл и подготовь несколько шагов.",start:"🚀  3... 2... 1...",need:"for",success:"🚀 Взлёт! Код сработал!"},
+ {title:"👑 Финальная битва",story:"Собери знания курса и подготовь игру с random и while.",hint:"Используй import random и while.",start:"👑  VS  👹",need:"while",success:"👑 Победа! Ты собрал свой первый игровой алгоритм!"}
+];
+let currentGame=0; let gameState={x:0}; let gameProgress=JSON.parse(localStorage.getItem('pystart_games')||'[]');
+function openGame(i){
+ currentGame=i;
+ gamePasted=false;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("lessonView").classList.add("hidden");
+ document.getElementById("gameView").classList.remove("hidden");
+ const g=games[i]||games[0];
+ document.getElementById("gameTitle").textContent=g.title;
+ document.getElementById("gameStory").textContent=g.story;
+ document.getElementById("gameHint").textContent=g.hint;
+ document.getElementById("gameScreen").innerHTML=""; gameState={x:0}; drawWorld();
+ document.getElementById("gameCode").value="";
+ document.getElementById("gameResult").textContent="";
+ window.scrollTo(0,0);
+}
+let gamePasted=false;
+
+function handleGamePaste(e){
+ e.preventDefault();
+ gamePasted=true;
+ const w=document.getElementById("gamePasteWarning");
+ if(w) w.textContent="⚠️ Вставка отключена. В этой миссии код нужно написать самому.";
+}
+
+function handleGameDrop(e){
+ e.preventDefault();
+ gamePasted=true;
+ const w=document.getElementById("gamePasteWarning");
+ if(w) w.textContent="⚠️ Перетаскивание кода отключено. Напиши команду самостоятельно.";
+}
+
+function drawWorld(message=""){
+ const screen=document.getElementById("gameScreen");
+ const px=Math.max(0,Math.min(4,gameState.x));
+ let cells="";
+ for(let y=0;y<3;y++) for(let x=0;x<5;x++){
+   let content="🌿", cls="tile";
+   if(x===0&&y===1) content="🚪";
+   if(x===4&&y===1) content="🏆";
+   if(x===2&&y===0) content="🪙";
+   if(x===gameState.x&&y===1){content="🧙";cls+=" player";}
+   if(y===1&&x>0&&x<4) cls+=" path";
+   cells+=`<div class="${cls}">${content}</div>`;
+ }
+ screen.innerHTML=`<div class="level-pill">🗺️ Уровень ${currentGame+1} <span class="coin"> • +25 XP</span></div>
+ <div class="world">${cells}</div>
+ <div style="font-weight:900">Задание: доберись до 🏆</div>
+ <div class="small" style="margin-top:6px">${message||"Команды: move('right') • move('left')"}</div>`;
+}
+
+function runGame(){
+ const code=document.getElementById("gameCode").value.trim();
+ const g=games[currentGame];
+ const result=document.getElementById("gameResult");
+ if(gamePasted){
+   result.textContent="❌ Миссия не пройдена: готовый код вставлять нельзя. Напиши решение самостоятельно.";
+   result.className="small bad"; return;
+ }
+ if(!code){result.textContent="❌ Герой ждёт твою команду.";result.className="small bad";return;}
+ const lower=code.toLowerCase();
+ if(currentGame===0){
+   if(lower.includes("move") && lower.includes("right")){
+     gameState.x=4; drawWorld("🚶 Ты сделал шаги вправо и дошёл до выхода!");
+     result.textContent="🏆 Миссия выполнена! Ты управлял героем кодом.";
+     result.className="small ok"; completeGame(currentGame); return;
+   }
+   drawWorld("❌ Нужна команда движения вправо. Попробуй move('right').");
+   result.textContent="❌ Герой пока не дошёл до выхода.";
+   result.className="small bad"; return;
+ }
+ const ok=lower.includes(g.need.toLowerCase());
+ if(!ok){
+   result.textContent="❌ Миссия не пройдена. Подсказка: "+g.hint;
+   result.className="small bad"; return;
+ }
+ drawWorld(g.success);
+ result.textContent="🏆 Миссия выполнена! Код изменил ход игры.";
+ result.className="small ok";
+ completeGame(currentGame);
+}
+function completeGame(i){
+ if(!gameProgress.includes(i)){gameProgress.push(i);xp+=25;save();}
+ render();
+ setTimeout(()=>showHome(),1100);
+}
+
+const taskRules = [
+ {keys:["print"], msg:"Нужна команда print(). Она выводит текст на экран."},
+ {keys:["=","print"], msg:"Создай переменную через = и выведи её через print(). Например: city = \"Баку\"."},
+ {keys:["="], msg:"Создай хотя бы одну переменную через = и укажи значение."},
+ {keys:["if",":"], msg:"Нужно использовать условие if и двоеточие :."},
+ {keys:["for","range"], msg:"Для этого задания нужен цикл for и range()."},
+ {keys:["while"], msg:"Для этого задания нужен цикл while."},
+ {keys:["[","]"], msg:"Создай список в квадратных скобках: [\"игра1\", \"игра2\", \"игра3\"]."},
+ {keys:["{","}"], msg:"Создай словарь в фигурных скобках: {\"name\": \"...\", \"age\": 15}."},
+ {keys:["def"], msg:"Создай функцию с помощью def, например: def square(x):"},
+ {keys:["try","except"], msg:"Нужно обработать ошибку через try и except."},
+ {keys:["import","random"], msg:"Подключи модуль random: import random."},
+ {keys:["import","random","while"], msg:"Финальный проект должен использовать random и цикл while."}
+];
+
+let pastedIntoTask=false;
+
+function handlePaste(e){
+ e.preventDefault();
+ pastedIntoTask=true;
+ const w=document.getElementById("pasteWarning");
+ if(w) w.textContent="⚠️ Вставка отключена. Напиши решение сам — так ты действительно научишься.";
+}
+
+function handleDrop(e){
+ e.preventDefault();
+ pastedIntoTask=true;
+ const w=document.getElementById("pasteWarning");
+ if(w) w.textContent="⚠️ Перетаскивание кода отключено. Напиши решение самостоятельно.";
+}
+
+function checkTask(i){
+ const box=document.getElementById("taskResult");
+ const input=document.getElementById("answer");
+ const code=(input.value||"").trim();
+
+ if(pastedIntoTask){
+   box.innerHTML='❌ <b>Урок не пройден.</b> Нельзя вставлять готовое решение. Напиши код самостоятельно — иначе ты не закрепишь тему.';
+   box.className="small bad";
+   return;
+ }
+
+ if(!code){
+   box.innerHTML='❌ <b>Ошибка:</b> ты ничего не написал. Напиши решение задания и нажми «Проверить» ещё раз.';
+   box.className="small bad";
+   return;
+ }
+ if(code.length < 8){
+   box.innerHTML='❌ <b>Ошибка:</b> решение слишком короткое. Одна буква или несколько символов не могут считаться выполненным заданием.';
+   box.className="small bad";
+   return;
+ }
+
+ const rule=taskRules[i];
+ const missing=(rule?.keys||[]).filter(k=>!code.includes(k));
+ if(missing.length){
+   box.innerHTML='❌ <b>Урок не пройден.</b> Ты допустил ошибку: '+rule.msg+'<br><br>Исправь код и проверь снова.';
+   box.className="small bad";
+   return;
+ }
+
+ box.innerHTML='✅ <b>Правильно!</b> Урок пройден 🎉<br><span class="small">Возвращаемся в главное меню...</span>';
+ box.className="small ok";
+ complete(i);
+ setTimeout(()=>showHome(), 700);
+} 
+
+function complete(i){
+ if(!progress.includes(i)){
+   progress.push(i);progress.sort((a,b)=>a-b);xp+=25;save();
+ }
+ render();
+}
+function showHome(){document.getElementById("lessonView").classList.add("hidden");document.getElementById("gameView").classList.add("hidden");document.getElementById("home").classList.remove("hidden");render();window.scrollTo(0,0)}
+function resetProgress(){if(confirm("Сбросить весь прогресс и XP?")){progress=[];xp=0;gameProgress=[];save();render()}}
+function escapeHtml(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+document.addEventListener("copy",function(e){
+ const target=e.target;
+ if(target && target.closest && target.closest("#lessonContent") && !(target.tagName==="TEXTAREA" || target.tagName==="INPUT")){
+   e.preventDefault();
+ }
+});
+document.addEventListener("contextmenu",function(e){
+ const target=e.target;
+ if(target && target.closest && (target.closest("#lessonContent") || target.closest("#gamePanel")) && !(target.tagName==="TEXTAREA" || target.tagName==="INPUT")){
+   e.preventDefault();
+ }
+});
+document.addEventListener("copy",function(e){
+ const target=e.target;
+ if(target && target.closest && target.closest("#gamePanel") && !(target.tagName==="TEXTAREA" || target.tagName==="INPUT")){
+   e.preventDefault();
+ }
+});
+render();
+</script>
+</body>
+</html>
